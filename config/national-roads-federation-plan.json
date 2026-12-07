@@ -19,7 +19,8 @@
     "pipeline": "Ventusltd/roads-local",
     "routing": "Ventusltd/pedestrian-walking-routes",
     "catalogue": "Ventusltd/data-federation-map-for-globalgrid2050-all-repos",
-    "consumer": "Ventusltd/gridatlas"
+    "consumer": "Ventusltd/gridatlas",
+    "satnav": "Ventusltd/satnav"
   },
   "candidate_storage": [
     {
@@ -33,6 +34,11 @@
     {
       "repository": "Ventusltd/data-gridatlas",
       "path_prefix": "releases/national-roads/"
+    },
+    {
+      "repository": "Ventusltd/satnav",
+      "path_prefix": "data/national-roads/",
+      "condition": "Use only if needed after measured capacity and compatibility review; preserve existing navigation code; no competing runtime."
     }
   ],
   "policy": {
