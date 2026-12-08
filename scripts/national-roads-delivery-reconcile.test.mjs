@@ -77,3 +77,38 @@ test('current catalogue and inventory generation must match',()=>{
  const f=fixture();const c=JSON.parse(f.catalogueBytes);c.generation='g2';f.catalogueBytes=bytes(c);f.pins.catalogue=hash(f.catalogueBytes);
  assert.throws(()=>run([],f),/generation/);
 });
+
+test('stale historical or range-inadequate evidence may be replaced without discarding other batches',async()=>{
+ const old=await batch(['a']);
+ const recent=await batch(['a','b','c']);
+ const shift=ms=>new Date(Date.parse(old.started_at)-ms).toISOString();
+ old.started_at=shift(120000);old.finished_at=old.started_at;old.files[0].receipt.verified_at=old.started_at;
+ for(const sequence of [[old,recent],[recent,old]]){
+   const r=run(sequence);assert.equal(r.complete,true);assert.equal(r.verified_files,3);
+ }
+ const range=await batch(['a'],async(_,o)=>o.headers.Range?full(data.subarray(0,4),206,{'Content-Range':'bytes 0-3/'+data.length,'Access-Control-Expose-Headers':'Content-Range'}):full(),{...budget,requireRange:true});
+ const r=run([recent,range],{requireRange:true});
+ assert.equal(r.verified_files,1);assert.deepEqual(r.pending_pins.map(x=>x.file_id),['b','c']);
+});
+test('unrecognised HTTP receipt fields cannot override file identity or claim browser verification',async()=>{
+ const b=await batch(['a','b','c']);
+ b.files[0].receipt.file_id='wrong';b.files[0].receipt.browser_readback_verified=true;
+ const r=run([b]);assert.equal(r.http_bundle.files[0].file_id,'a');assert.equal(r.http_bundle.files[0].browser_readback_verified,undefined);
+});
+test('actual pinned PROMOTION-04 adapter consumes our completed HTTP envelope',{skip:!process.env.PEER_DELIVERY_ADAPTER},async()=>{
+ const {pathToFileURL}=await import('node:url');
+ const {buildDeliveryAdapter}=await import(pathToFileURL(process.env.PEER_DELIVERY_ADAPTER).href);
+ const f=fixture(), b=await batch(['a','b','c']);
+ const receipt=run([b],f);
+ const httpBytes=bytes(receipt.http_bundle);
+ // Explicit synthetic browser envelope tests the interface, not browser operation.
+ const browserBytes=bytes({schema:'globalgrid2050.national_roads.browser_receipts.v1',...provenance,inventory_sha256:f.pins.inventory,origin,
+  files:receipt.http_bundle.files.map(x=>({...x,browser_readback_verified:true,duckdb_readback_verified:true,content_sha256:x.sha256,content_bytes:x.bytes}))});
+ const args={inventoryBytes:f.inventoryBytes,catalogueBytes:f.catalogueBytes,httpBytes,browserBytes,
+  pins:{...f.pins,http:hash(httpBytes),browser:hash(browserBytes)},origin};
+ const result=buildDeliveryAdapter(args);
+ assert.equal(result.files.length,3);assert.equal(result.files[0].file_id,'a');
+ const missing=JSON.parse(browserBytes);missing.files[0].duckdb_readback_verified=false;
+ const invalid=bytes(missing);
+ assert.throws(()=>buildDeliveryAdapter({...args,browserBytes:invalid,pins:{...args.pins,browser:hash(invalid)}}),/browser\/DuckDB/);
+});

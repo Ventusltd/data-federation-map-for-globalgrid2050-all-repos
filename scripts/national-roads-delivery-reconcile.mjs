@@ -80,9 +80,13 @@ export function reconcileReceipts({inventoryBytes,catalogueBytes,planBytes,pins,
         need(h.origin===origin&&h.http_status===200&&h.cors_header_verified===true&&h.scope===scope&&
           ['verified_prefix_only','not_requested'].includes(h.range)&&
           (!b.budget.requireRange||h.range==='verified_prefix_only')&&t>=start&&t<=end,'Invalid HTTP evidence');
-        need(!verified.has(k),'Duplicate verified file evidence: '+k);
-        verified.set(k,{fresh:nowMs-t<=maxAgeMs&&(!requireRange||h.range==='verified_prefix_only'),
-          row:{file_id:k,...h}});
+        const fresh=nowMs-t<=maxAgeMs&&(!requireRange||h.range==='verified_prefix_only');
+        const previous=verified.get(k);
+        need(!(previous?.fresh&&fresh),'Duplicate verified file evidence: '+k);
+        // Keep a single qualifying receipt, regardless of batch input order.
+        // Older stale or range-inadequate evidence remains in its original batch.
+        if(!previous||(!previous.fresh&&fresh))verified.set(k,{fresh,row:{
+          file_id:k,...Object.fromEntries([...loc,'url','origin','http_status','cors_header_verified','range','verified_at','scope'].map(field=>[field,h[field]]))}});
       }else if(row.status==='failed'){
         need(!ended&&typeof row.error==='string'&&row.error.length>0&&!row.receipt,'Invalid failed entry');
         ended=true;bad++;failedId=k;
