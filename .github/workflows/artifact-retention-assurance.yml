@@ -5,11 +5,13 @@ on:
     paths:
       - 'scripts/artifact-retention-audit*.mjs'
       - 'scripts/artifact-release-archive*.mjs'
+      - 'scripts/public-offline-admission*.mjs'
       - '.github/workflows/artifact-retention-assurance.yml'
   pull_request:
     paths:
       - 'scripts/artifact-retention-audit*.mjs'
       - 'scripts/artifact-release-archive*.mjs'
+      - 'scripts/public-offline-admission*.mjs'
       - '.github/workflows/artifact-retention-assurance.yml'
 permissions:
   contents: read
@@ -21,4 +23,4 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - run: node --test scripts/artifact-release-archive.test.mjs scripts/artifact-retention-audit.test.mjs scripts/national-roads-capacity-audit.test.mjs
+      - run: node --test scripts/public-offline-admission.test.mjs scripts/artifact-release-archive.test.mjs scripts/artifact-retention-audit.test.mjs scripts/national-roads-capacity-audit.test.mjs
