@@ -1,0 +1,23 @@
+name: National roads delivery gate
+on:
+  push:
+    branches: [engineering/cc001-federation-delivery-01]
+    paths:
+      - 'scripts/national-roads-delivery*.mjs'
+      - '.github/workflows/national-roads-delivery.yml'
+  pull_request:
+    paths:
+      - 'scripts/national-roads-delivery*.mjs'
+      - '.github/workflows/national-roads-delivery.yml'
+permissions:
+  contents: read
+jobs:
+  delivery-fixtures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: node --version
+      - run: node --test scripts/national-roads-capacity-audit.test.mjs scripts/national-roads-delivery.test.mjs

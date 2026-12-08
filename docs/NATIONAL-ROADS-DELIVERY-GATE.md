@@ -1,0 +1,9 @@
+# National roads delivery gate — CC001-ROAD-FEDERATION-DELIVERY-01
+
+Independent per-file readback for the existing federation plan; no catalogue generation or publication. The input adapter accepts an existing allocator/catalogue entry projected as `{repository, commit, path, bytes, sha256}`; this is not a proposed replacement schema. Example usage:
+
+`node scripts/national-roads-delivery.mjs pin.json config/national-roads-federation-plan.json https://www.globalgrid2050.com --require-range`
+
+Use only files already approved for the jsDelivr GitHub delivery channel. The existing plan's configured CDN file ceiling is enforced; this is not a provider entitlement or proof of package capacity. No live national files yet available. Supply the actual application origin. Omit the range option only if the native consumer uses full-file fetches; if it needs ranges, test actual browser requests in addition to this prefix probe. Node checks headers, bytes and checksums; it does not implement browser CORS or DuckDB decoding. The magic check is not Parquet schema validation. No redirects, credentials, automatic retries or network fan-out; caller must honour Retry-After and hosting rules, record failures and bound concurrency. A receipt is valid for the exact immutable pin, origin and time tested; cannot prove nationwide coverage, legal access, delivery durability, atomic promotion or publication readiness. Preserve ODbL and attribution in the upstream catalogue. Do not publish based on this receipt alone.
+
+Peer interfaces: scheduled federation retains allocation and promotion; A03 retains national export; A06 retains browser consumer and actual browser testing. This gate consumes their pins without creating another manifest. Tests use synthetic bytes with Parquet magic, not actual national data.
