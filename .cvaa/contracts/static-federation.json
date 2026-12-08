@@ -1,0 +1,22 @@
+{
+  "schema": "cvaa.static-federation.v1",
+  "public_good": true,
+  "runtime_compute": "browser-local",
+  "dedicated_runtime_server": false,
+  "mandatory_api_key": false,
+  "national_browser_download": false,
+  "runtime_estate_crawl": false,
+  "static_immutable_delivery": true,
+  "no_quota_evasion": true,
+  "new_repositories": false,
+  "provider_limits_confirmed_before_publication": true,
+  "independent_parquet_files": true,
+  "exclusive_git_file_ceiling_bytes": 90000000,
+  "preferred_runtime_file_bytes": 5000000,
+  "cdn_file_ceiling_bytes": 20000000,
+  "cdn_package_ceiling_bytes": 50000000,
+  "status": "candidate",
+  "publication_enabled": false,
+  "cvaa_candidate_commit": "e7b7cdda3b374243f0f5c06a067f47cedf7c1d0c",
+  "scope": "No mandatory dedicated runtime backend; static delivery still requires permitted hosting and network; actual provider capacity and browser behaviour remain unverified."
+}

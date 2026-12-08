@@ -1,0 +1,23 @@
+name: National roads catalogue admission fixtures
+on:
+  push:
+    branches: [engineering/cc001-federation-promotion-04]
+  pull_request:
+    paths:
+      - 'scripts/national-roads-promotion-gate*.mjs'
+      - 'scripts/national-roads-delivery-adapter*.mjs'
+      - 'scripts/static-federation-contract.test.mjs'
+      - '.cvaa/contracts/static-federation.json'
+      - 'config/national-roads-federation-plan.json'
+      - '.github/workflows/national-roads-promotion-gate.yml'
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: node --test scripts/national-roads-capacity-audit.test.mjs scripts/national-roads-promotion-gate.test.mjs scripts/national-roads-delivery-adapter.test.mjs scripts/static-federation-contract.test.mjs
