@@ -1,0 +1,24 @@
+name: National roads federation capacity audit
+on:
+  push:
+    branches: [engineering/cc001-spider-capacity-audit]
+    paths:
+      - 'scripts/national-roads-capacity-audit*.mjs'
+      - 'config/national-roads-federation-plan.json'
+      - '.github/workflows/national-roads-capacity-audit.yml'
+  pull_request:
+    paths:
+      - 'scripts/national-roads-capacity-audit*.mjs'
+      - 'config/national-roads-federation-plan.json'
+      - '.github/workflows/national-roads-capacity-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: node --test scripts/national-roads-capacity-audit.test.mjs
