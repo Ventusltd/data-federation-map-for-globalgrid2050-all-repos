@@ -1,0 +1,22 @@
+name: Artifact retention assurance
+on:
+  push:
+    branches: [engineering/cc001-a05-preservation-04]
+    paths:
+      - 'scripts/artifact-retention-audit*.mjs'
+      - '.github/workflows/artifact-retention-assurance.yml'
+  pull_request:
+    paths:
+      - 'scripts/artifact-retention-audit*.mjs'
+      - '.github/workflows/artifact-retention-assurance.yml'
+permissions:
+  contents: read
+jobs:
+  retention:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: node --test scripts/artifact-retention-audit.test.mjs scripts/national-roads-capacity-audit.test.mjs
