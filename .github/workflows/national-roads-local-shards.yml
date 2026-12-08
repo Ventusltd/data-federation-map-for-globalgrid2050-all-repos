@@ -1,0 +1,37 @@
+name: National roads local shard transport gate
+on:
+  push:
+    branches: [engineering/cc001-federation-delivery-04]
+    paths:
+      - 'scripts/national-roads-local-shards*.mjs'
+      - '.github/workflows/national-roads-local-shards.yml'
+  pull_request:
+    paths:
+      - 'scripts/national-roads-local-shards*.mjs'
+      - '.github/workflows/national-roads-local-shards.yml'
+permissions:
+  contents: read
+jobs:
+  local-fixtures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 2c762067a5986382cdff6ca56dc15df6290e16d7
+          path: peer-promotion
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: Ventusltd/gridatlas
+          ref: 6b9a336e832034781ac4593e4f368c4e603db7ec
+          path: peer-gridatlas
+          persist-credentials: false
+          sparse-checkout: tools/vedic
+      - run: node --test scripts/national-roads-capacity-audit.test.mjs scripts/national-roads-delivery.test.mjs scripts/national-roads-delivery-batch.test.mjs scripts/national-roads-delivery-reconcile.test.mjs scripts/national-roads-local-shards.test.mjs
+        env:
+          PEER_DELIVERY_ADAPTER: ${{ github.workspace }}/peer-promotion/scripts/national-roads-delivery-adapter.mjs
+          GRIDATLAS_REGIONAL_IO: ${{ github.workspace }}/peer-gridatlas/tools/vedic/regional-io.mjs
