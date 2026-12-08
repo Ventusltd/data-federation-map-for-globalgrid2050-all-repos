@@ -1,0 +1,65 @@
+{
+  "schema": "globalgrid2050.national_roads.federation_plan.v1",
+  "status": "pending_national_inventory",
+  "publication_enabled": false,
+  "source": {
+    "repository": "Ventusltd/roads-local",
+    "snapshot": "2026-12-06",
+    "sha256": "9f6b39d5496b3ba6128642089d11048e661ac82a3c19a765526679cd0d7002d9",
+    "coverage": [
+      "England",
+      "Scotland",
+      "Wales",
+      "Northern Ireland"
+    ],
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors"
+  },
+  "roles": {
+    "pipeline": "Ventusltd/roads-local",
+    "routing": "Ventusltd/pedestrian-walking-routes",
+    "catalogue": "Ventusltd/data-federation-map-for-globalgrid2050-all-repos",
+    "consumer": "Ventusltd/gridatlas",
+    "satnav": "Ventusltd/satnav"
+  },
+  "candidate_storage": [
+    {
+      "repository": "Ventusltd/roads-local",
+      "path_prefix": "published/national-roads/"
+    },
+    {
+      "repository": "Ventusltd/data-grid-gb",
+      "path_prefix": "derived/national-roads/"
+    },
+    {
+      "repository": "Ventusltd/data-gridatlas",
+      "path_prefix": "releases/national-roads/"
+    },
+    {
+      "repository": "Ventusltd/satnav",
+      "path_prefix": "data/national-roads/",
+      "condition": "Use only if needed after measured capacity and compatibility review; preserve existing navigation code; no competing runtime."
+    }
+  ],
+  "policy": {
+    "new_repositories": false,
+    "regional_product_previews": false,
+    "logical_tile_identity_independent_of_repository": true,
+    "preferred_max_file_bytes": 5000000,
+    "default_cdn_file_ceiling_bytes": 20000000,
+    "default_cdn_package_ceiling_bytes": 150000000,
+    "require_measured_remaining_capacity": true,
+    "require_provider_approved_capacity": true,
+    "require_existing_data_preservation": true,
+    "require_immutable_commit_and_sha256": true,
+    "require_cors_and_delivery_readback": true,
+    "require_full_uk_coverage_before_publication": true,
+    "require_verified_reference_audit": true,
+    "require_northern_ireland_crs": true,
+    "require_atomic_catalogue_promotion": true,
+    "temporary_artifacts_not_runtime_sources": true,
+    "dna_reorganisation": "deferred until application built"
+  },
+  "partitions": [],
+  "notes": "Candidate storage targets only; no space is reserved or data published by this plan. Actual allocation follows measured output and confirmed hosting budgets. Never treat a missing partition as empty. No reliance on aggregate nominal Git capacity or circumvention of host rules."
+}
