@@ -9,7 +9,6 @@ import {createHash} from 'node:crypto';
 const OWNER = 'Ventusltd';
 export const REPO_CEILING = 500_000_000;
 export const FILE_CEILING = 90_000_000;
-const PRIORITY = ['roads-national','roads-local','pedestrian-walking-routes','satnav','gridatlas','data-gridatlas','data-grid-gb'];
 const safeName = /^[A-Za-z0-9_.-]+$/;
 const fail = message => {throw new Error(message)};
 const cmp = (a,b) => a<b?-1:a>b?1:0;
@@ -21,6 +20,13 @@ export function auditCapacity(plan, capture) {
      plan.policy?.require_provider_approved_capacity !== true ||
      plan.policy?.require_existing_data_preservation !== true ||
      plan.policy?.new_repositories !== false) fail('Federation plan invalid or not in audit state');
+  if(plan.policy.repository_reported_size_ceiling_bytes !== REPO_CEILING ||
+     plan.policy.exclusive_git_file_ceiling_bytes !== FILE_CEILING ||
+     !Array.isArray(plan.candidate_storage)) fail('Missing size policy or relevant storage candidates');
+  const priority = plan.candidate_storage.map(x=>x.repository);
+  if(priority.length<1 || new Set(priority).size!==priority.length ||
+     priority.some(x=>typeof x!=='string'||!x.startsWith(OWNER+'/')||!safeName.test(x.slice(OWNER.length+1))))
+     fail('Malformed relevant storage candidates');
   if(capture?.owner !== OWNER || capture.complete !== true ||
      !Number.isSafeInteger(capture.repository_count) ||
      !Array.isArray(capture.repositories) || capture.repositories.length !== capture.repository_count ||
@@ -37,10 +43,10 @@ export function auditCapacity(plan, capture) {
     const reason = r.archived?'archived':r.visibility!=='public'?'not public':
       !r.permissions.push?'not writable':estimated>=REPO_CEILING?'at or above 500 MB':null;
     if(reason) {excluded.push({repository:OWNER+'/'+r.name,reason}); continue;}
-    const rank=PRIORITY.indexOf(r.name);
+    const rank=priority.indexOf(OWNER+'/'+r.name);
     eligible.push({repository:OWNER+'/'+r.name,reported_kb:r.size,estimated_bytes:estimated,
       nominal_headroom_bytes:REPO_CEILING-estimated,priority:rank<0?'overflow':'relevant',
-      priority_order:rank<0?PRIORITY.length:rank,approved_capacity_bytes:null,
+      priority_order:rank<0?priority.length:rank,approved_capacity_bytes:null,
       publication_enabled:false});
   }
   eligible.sort((a,b)=>a.priority_order-b.priority_order||a.estimated_bytes-b.estimated_bytes||cmp(a.repository,b.repository));
