@@ -1,0 +1,9 @@
+# Bounded delivery readback — Turn 02
+
+Reuse the single-file gate from PR7, with an explicitly approved, selected batch of existing catalogue pins (project each to file_id, partition_id, repository, commit, path, bytes, sha256). No alternative catalogue, allocation or publication. CLI:
+
+`node scripts/national-roads-delivery-batch.mjs pins.json config/national-roads-federation-plan.json budget.json https://www.globalgrid2050.com`
+
+Budget fields: maxRequests, maxExpectedBytes, minGapMs, maxRunMs, fileTimeoutMs, requireRange. Caller must obtain actual provider permission and choose these numbers, not infer entitlement from Git size. Preflight validates every pin, duplicate physical/logical IDs, full/range request count, expected decoded payload and minimum pacing feasibility. One sequential request at a time; pace every GET including range probes. No automatic retry or host rotation. A 429/503 or any other failed readback stops the batch. Retry-After is preserved and parsed when standard; do not resume before applicable provider instruction, and never automatically retry an ambiguous/missing directive. Partial receipts distinguish verified, failed and unattempted pins. Reconcile against existing catalogue before any new explicitly approved batch; do not blindly repeat verified pins.
+
+Expected payload is not a hard wire-byte budget: transport encoding, headers, a misbehaving server and a cancelled response may differ. No automatic checkpoint trust, browser CORS proof, DuckDB decoding, package capacity or coverage certification. A complete receipt means only that the selected pins passed Node readback. Promotion-04 must not equate cors_header_verified with actual browser-readback evidence. CI uses synthetic byte fixtures, not national data, and no actual network. No national transfer or production change.
