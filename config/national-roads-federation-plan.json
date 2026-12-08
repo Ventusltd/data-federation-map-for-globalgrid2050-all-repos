@@ -24,21 +24,36 @@
   },
   "candidate_storage": [
     {
+      "repository": "Ventusltd/roads-national",
+      "path_prefix": "data/national-roads/",
+      "condition": "Candidate only; preserve existing content and confirm measured capacity, owner compatibility and serving limits."
+    },
+    {
       "repository": "Ventusltd/roads-local",
       "path_prefix": "published/national-roads/"
     },
     {
-      "repository": "Ventusltd/data-grid-gb",
-      "path_prefix": "derived/national-roads/"
+      "repository": "Ventusltd/pedestrian-walking-routes",
+      "path_prefix": "data/national-roads/",
+      "condition": "Candidate only; preserve existing content and confirm measured capacity, owner compatibility and serving limits."
+    },
+    {
+      "repository": "Ventusltd/satnav",
+      "path_prefix": "data/national-roads/",
+      "condition": "Use only if needed after measured capacity and compatibility review; preserve existing navigation code; no competing runtime."
+    },
+    {
+      "repository": "Ventusltd/gridatlas",
+      "path_prefix": "data/national-roads/",
+      "condition": "Candidate only; preserve existing content and confirm measured capacity, owner compatibility and serving limits."
     },
     {
       "repository": "Ventusltd/data-gridatlas",
       "path_prefix": "releases/national-roads/"
     },
     {
-      "repository": "Ventusltd/satnav",
-      "path_prefix": "data/national-roads/",
-      "condition": "Use only if needed after measured capacity and compatibility review; preserve existing navigation code; no competing runtime."
+      "repository": "Ventusltd/data-grid-gb",
+      "path_prefix": "derived/national-roads/"
     }
   ],
   "policy": {
@@ -58,8 +73,24 @@
     "require_northern_ireland_crs": true,
     "require_atomic_catalogue_promotion": true,
     "temporary_artifacts_not_runtime_sources": true,
-    "dna_reorganisation": "deferred until application built"
+    "dna_reorganisation": "deferred until application built",
+    "repository_reported_size_ceiling_bytes": 500000000,
+    "exclusive_git_file_ceiling_bytes": 90000000,
+    "overflow_pool": "public writable non-archived existing Ventusltd repositories below size ceiling; only after relevant candidates; no automatic allocation",
+    "runtime_catalogue_owner": "Ventusltd/data-federation-map-for-globalgrid2050-all-repos",
+    "spider_discovery": "build-time metadata and manifest discovery only; never browser-wide repository scanning"
   },
   "partitions": [],
-  "notes": "Candidate storage targets only; no space is reserved or data published by this plan. Actual allocation follows measured output and confirmed hosting budgets. Never treat a missing partition as empty. No reliance on aggregate nominal Git capacity or circumvention of host rules."
+  "notes": "Candidate storage targets only; no space is reserved or data published by this plan. Actual allocation follows measured output and confirmed hosting budgets. Never treat a missing partition as empty. No reliance on aggregate nominal Git capacity or circumvention of host rules.",
+  "integration": {
+    "status": "declared_not_connected",
+    "capacity_audit": "scripts/national-roads-capacity-audit.mjs",
+    "native_consumer": "Ventusltd/gridatlas",
+    "native_config": "atlas/releases/202608300453-atlas-v9/index.html#ukConfig",
+    "native_composition": "atlas/current.json",
+    "shared_runtime": "__GRIDATLAS_DUCKDB_RUNTIME__",
+    "spider_observer": "Ventusltd/spiders",
+    "code_explorer": "Ventusltd/cosmic",
+    "rules": "One existing federation catalogue; use immutable commit and SHA-256 pins; no runtime spider or duplicate DuckDB instance; no production edit before acceptance."
+  }
 }
