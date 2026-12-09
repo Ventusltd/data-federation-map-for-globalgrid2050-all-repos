@@ -1,0 +1,4 @@
+{"crs":"EPSG:27700","i":30,"j":387,"parts":[{"bytes":9999,"path":"gb/30/387/part-00000.parquet","sha256":"f0f0a9c88a1e64c1c35e5a65c0b2795d205fc3f98a6a6a79c775ea0a9210c37e"}],"repository":"Ventusltd/cc001-road-data-06"}
+{"crs":"EPSG:27700","i":30,"j":388,"parts":[{"bytes":8554,"path":"gb/30/388/part-00000.parquet","sha256":"67bbad4bcd1dd4210b9067fe537baa92d6b8266e62beddf6428349d099f28686"}],"repository":"Ventusltd/cc001-road-data-06"}
+{"crs":"EPSG:27700","i":30,"j":389,"parts":[{"bytes":9013,"path":"gb/30/389/part-00000.parquet","sha256":"5dc9c04a9d31fd47a4686e7ac7b8b6c1ac8c071f0d2199b9f6b1058473597b13"}],"repository":"Ventusltd/cc001-road-data-06"}
+{"crs":"EPSG:27700","i":30,"j":390,"parts":[{"bytes":8998,"path":"gb/30/390/part-00000.parquet","sha256":"e70138317f4da790bcfdc6fb38bbbe6d76592f011b9f5be7e07fc69d05b396c4"}],"repository":"Ventusltd/cc001-road-data-06"}

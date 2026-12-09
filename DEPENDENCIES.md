@@ -67,3 +67,7 @@ authority: subordinate to the binding local employer's requirements and data con
 ```
 
 The Trueself adds no external dependency and does not alter the federation ledger's runtime, data, workflow or source-tree dependency boundaries.
+
+## CC-001 roads and paths federation
+
+The [dataset index](data/federation_map/datasets/cc001-roads/README.md) records ten commit-pinned public road and path payload repositories. The index commits only manifests and part metadata. A bounded consumer can verify and read JSON Lines columns over HTTPS, or query the optional Zstandard Parquet metadata index with the existing DuckDB dependency.

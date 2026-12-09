@@ -1,0 +1,3 @@
+{"crs":"EPSG:2157","i":374,"j":419,"parts":[{"bytes":9200,"path":"itm/374/419/part-00000.parquet","sha256":"645c7d1fe5e65ada9b2e10cdd986192059c9c453d96f43a5f9eb2e5b8ace176d"}],"repository":"Ventusltd/cc001-road-data-07"}
+{"crs":"EPSG:2157","i":374,"j":420,"parts":[{"bytes":9574,"path":"itm/374/420/part-00000.parquet","sha256":"42636da7fcbb365d45b24546b2b3dded4edec1532f16567ff4158140dc7490fb"}],"repository":"Ventusltd/cc001-road-data-07"}
+{"crs":"EPSG:2157","i":374,"j":421,"parts":[{"bytes":7306,"path":"itm/374/421/part-00000.parquet","sha256":"2761625bc809e03734cfd13b6c1b8983580d4a6891893175cd2715be9ea2543e"}],"repository":"Ventusltd/cc001-road-data-07"}

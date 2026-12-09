@@ -1,0 +1,8 @@
+{"crs":"EPSG:2157","i":291,"j":412,"parts":[{"bytes":4594,"path":"itm/291/412/part-00000.parquet","sha256":"1b3cbaf92824f847900de6b644aeceac9882c5771395920a910d216b7cc62365"}],"repository":"Ventusltd/cc001-road-data-07"}
+{"crs":"EPSG:2157","i":291,"j":413,"parts":[{"bytes":18317,"path":"itm/291/413/part-00000.parquet","sha256":"9ec83d13e7ccdabc01384a6c1f64e3b75d610dea6fe1167c13825d5ac1b94c69"}],"repository":"Ventusltd/cc001-road-data-07"}
+{"crs":"EPSG:2157","i":291,"j":414,"parts":[{"bytes":13197,"path":"itm/291/414/part-00000.parquet","sha256":"3e995e680f913c025b618b389ef121fa3773f70c869a329ad85d4bfec77a3763"}],"repository":"Ventusltd/cc001-road-data-07"}
+{"crs":"EPSG:2157","i":291,"j":415,"parts":[{"bytes":8698,"path":"itm/291/415/part-00000.parquet","sha256":"6da49126768f516f1c7e1264ca9c63c6b9184e504ae10a1d27d5a0ecb82ab661"}],"repository":"Ventusltd/cc001-road-data-07"}
+{"crs":"EPSG:2157","i":291,"j":416,"parts":[{"bytes":18657,"path":"itm/291/416/part-00000.parquet","sha256":"93e53c630e8658cf821b8e748da00048f81b407665f14b279dd37ae93c39ec63"}],"repository":"Ventusltd/cc001-road-data-07"}
+{"crs":"EPSG:2157","i":291,"j":417,"parts":[{"bytes":19021,"path":"itm/291/417/part-00000.parquet","sha256":"e6504af710683a51631b81295a52d76e50419a3921a2a0dc59cf71f124bce497"}],"repository":"Ventusltd/cc001-road-data-07"}
+{"crs":"EPSG:2157","i":291,"j":418,"parts":[{"bytes":21320,"path":"itm/291/418/part-00000.parquet","sha256":"901337984ec9dc25a7c2f98e7950d5249ab670116279d21385f5e40180ba868a"}],"repository":"Ventusltd/cc001-road-data-07"}
+{"crs":"EPSG:2157","i":291,"j":419,"parts":[{"bytes":13037,"path":"itm/291/419/part-00000.parquet","sha256":"043991bde28a3bbd7129aa985ea02e3a69c066a61fb268913776be6077f9c5f3"}],"repository":"Ventusltd/cc001-road-data-07"}
